@@ -1,0 +1,263 @@
+{{- $activeCity := .Site.Params.waitlist.activeCity | default site.Data.waitlist.active_city_default | default "hcmc" -}}
+{{- $city := index site.Data.waitlist.cities $activeCity -}}
+{{- $formAction := .Site.Params.waitlist.formAction | default site.Data.waitlist.form_action_placeholder -}}
+{{- $en := $city.en -}}
+{{- $vi := $city.vi -}}
+
+<section id="waitlist" class="wrapper style1" data-lang="en">
+  <div class="waitlist-section">
+    <div class="waitlist-header">
+      <span class="waitlist-badge">
+        <span class="wl-lang-en">{{ $en.badge }}</span>
+        <span class="wl-lang-vi">{{ $vi.badge }}</span>
+      </span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="is-active" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="vi">VI</button>
+      </div>
+    </div>
+
+    <h2 class="waitlist-tagline">
+      <span class="wl-lang-en">{{ $en.tagline }}</span>
+      <span class="wl-lang-vi">{{ $vi.tagline }}</span>
+    </h2>
+    <p class="waitlist-intro">
+      <span class="wl-lang-en">{{ $en.intro }}</span>
+      <span class="wl-lang-vi">{{ $vi.intro }}</span>
+    </p>
+
+    <div class="waitlist-pillars wl-lang-en">
+      {{- range $en.pillars }}
+      <div class="waitlist-pillar">
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="waitlist-pillars wl-lang-vi">
+      {{- range $vi.pillars }}
+      <div class="waitlist-pillar">
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="waitlist-card">
+      <h2>
+        <span class="wl-lang-en">{{ $en.form_heading }}</span>
+        <span class="wl-lang-vi">{{ $vi.form_heading }}</span>
+      </h2>
+      <p class="waitlist-sub">
+        <span class="wl-lang-en">{{ $en.form_subheading }}</span>
+        <span class="wl-lang-vi">{{ $vi.form_subheading }}</span>
+      </p>
+
+      <form action="{{ $formAction }}" method="POST" accept-charset="UTF-8" id="plankton-waitlist-form">
+        <input type="hidden" name="city" value="{{ $city.slug }}" />
+        <input type="hidden" name="language" id="wl-language-input" value="en" />
+
+        <div class="waitlist-grid waitlist-grid-2">
+          <div class="wl-field">
+            <label class="wl-label" for="wl-first-name">
+              <span class="wl-lang-en">{{ $en.fields.first_name }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.first_name }} *</span>
+            </label>
+            <input
+              type="text"
+              id="wl-first-name"
+              name="first_name"
+              required
+              autocomplete="given-name"
+              placeholder="{{ $en.fields.first_name_placeholder }}"
+              data-placeholder-en="{{ $en.fields.first_name_placeholder }}"
+              data-placeholder-vi="{{ $vi.fields.first_name_placeholder }}"
+            />
+          </div>
+
+          <div class="wl-field">
+            <label class="wl-label" for="wl-email">
+              <span class="wl-lang-en">{{ $en.fields.email }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.email }} *</span>
+            </label>
+            <input
+              type="email"
+              id="wl-email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="{{ $en.fields.email_placeholder }}"
+              data-placeholder-en="{{ $en.fields.email_placeholder }}"
+              data-placeholder-vi="{{ $vi.fields.email_placeholder }}"
+            />
+          </div>
+        </div>
+
+        <div class="waitlist-grid waitlist-grid-2">
+          <div class="wl-field">
+            <label class="wl-label" for="wl-area">
+              <span class="wl-lang-en">{{ $en.fields.area }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.area }} *</span>
+            </label>
+            <select id="wl-area" name="area" required>
+              <option value="" disabled selected>{{ $en.fields.area_placeholder }}</option>
+              {{- range $en.zones }}
+              <option value="{{ .value }}">{{ .label }}</option>
+              {{- end }}
+            </select>
+          </div>
+
+          <div class="wl-field">
+            <label class="wl-label" for="wl-age-range">
+              <span class="wl-lang-en">{{ $en.fields.age_range }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.age_range }} *</span>
+            </label>
+            <select id="wl-age-range" name="age_range" required>
+              <option value="" disabled selected>{{ $en.fields.age_range_placeholder }}</option>
+              {{- range $en.age_ranges }}
+              <option value="{{ . }}">{{ . }}</option>
+              {{- end }}
+            </select>
+          </div>
+        </div>
+
+        <div class="wl-field">
+          <fieldset>
+            <legend class="wl-label">
+              <span class="wl-lang-en">{{ $en.fields.free_evenings }}</span>
+              <span class="wl-lang-vi">{{ $vi.fields.free_evenings }}</span>
+            </legend>
+            <div class="wl-chip-group">
+              {{- range $idx, $day := $en.evenings }}
+              {{- $viDay := index $vi.evenings $idx }}
+              <label class="wl-chip">
+                <input type="checkbox" name="free_evenings" value="{{ $day.value }}" />
+                <span class="wl-lang-en">{{ $day.label }}</span>
+                <span class="wl-lang-vi">{{ $viDay.label }}</span>
+              </label>
+              {{- end }}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-label" for="wl-films">
+            <span class="wl-lang-en">{{ $en.fields.favourite_films }}</span>
+            <span class="wl-lang-vi">{{ $vi.fields.favourite_films }}</span>
+          </label>
+          <textarea
+            id="wl-films"
+            name="favourite_films"
+            rows="2"
+            placeholder="{{ $en.fields.favourite_films_placeholder }}"
+            data-placeholder-en="{{ $en.fields.favourite_films_placeholder }}"
+            data-placeholder-vi="{{ $vi.fields.favourite_films_placeholder }}"
+          ></textarea>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-label" for="wl-hobbies">
+            <span class="wl-lang-en">{{ $en.fields.hobbies_rituals }}</span>
+            <span class="wl-lang-vi">{{ $vi.fields.hobbies_rituals }}</span>
+          </label>
+          <textarea
+            id="wl-hobbies"
+            name="hobbies_rituals"
+            rows="2"
+            placeholder="{{ $en.fields.hobbies_rituals_placeholder }}"
+            data-placeholder-en="{{ $en.fields.hobbies_rituals_placeholder }}"
+            data-placeholder-vi="{{ $vi.fields.hobbies_rituals_placeholder }}"
+          ></textarea>
+        </div>
+
+        <div class="wl-field">
+          <fieldset>
+            <legend class="wl-label">
+              <span class="wl-lang-en">{{ $en.fields.open_to }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.open_to }} *</span>
+            </legend>
+            <div class="wl-chip-group">
+              {{- range $idx, $opt := $en.open_to_options }}
+              {{- $viOpt := index $vi.open_to_options $idx }}
+              <label class="wl-chip">
+                <input type="radio" name="open_to" value="{{ $opt.value }}" required />
+                <span class="wl-lang-en">{{ $opt.label }}</span>
+                <span class="wl-lang-vi">{{ $viOpt.label }}</span>
+              </label>
+              {{- end }}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="wl-field">
+          <fieldset>
+            <legend class="wl-label">
+              <span class="wl-lang-en">{{ $en.fields.pilot_group }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.pilot_group }} *</span>
+            </legend>
+            <div class="wl-stack">
+              {{- range $idx, $opt := $en.pilot_options }}
+              {{- $viOpt := index $vi.pilot_options $idx }}
+              <label class="wl-chip">
+                <input type="radio" name="pilot_group" value="{{ $opt.value }}" required />
+                <span class="wl-lang-en">{{ $opt.label }}</span>
+                <span class="wl-lang-vi">{{ $viOpt.label }}</span>
+              </label>
+              {{- end }}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-consent-box">
+            <input type="checkbox" name="consent_data_storage" value="yes" required />
+            <span>
+              <span class="wl-lang-en">{{ $en.fields.consent_data }} <a href="/privacy.html" target="_blank" rel="noopener">{{ $en.fields.privacy_link_text }}</a>. *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.consent_data }} <a href="/privacy.html" target="_blank" rel="noopener">{{ $vi.fields.privacy_link_text }}</a>. *</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-consent-box">
+            <input type="checkbox" name="confirm_18_plus" value="yes" required />
+            <span>
+              <span class="wl-lang-en">{{ $en.fields.confirm_18 }} *</span>
+              <span class="wl-lang-vi">{{ $vi.fields.confirm_18 }} *</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="wl-submit-row">
+          <button type="submit" class="button primary large wl-submit-btn">
+            <span class="wl-lang-en">{{ $en.submit_label }}</span>
+            <span class="wl-lang-vi">{{ $vi.submit_label }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var section = document.getElementById('waitlist');
+  if (!section) return;
+  var buttons = section.querySelectorAll('[data-set-lang]');
+  var langInput = document.getElementById('wl-language-input');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var lang = btn.getAttribute('data-set-lang');
+      section.setAttribute('data-lang', lang);
+      if (langInput) langInput.value = lang;
+      buttons.forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      section.querySelectorAll('[data-placeholder-' + lang + ']').forEach(function (el) {
+        el.setAttribute('placeholder', el.getAttribute('data-placeholder-' + lang));
+      });
+    });
+  });
+})();
+</script>

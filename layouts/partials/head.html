@@ -2,7 +2,7 @@
 	<title>{{ .Site.Title }}</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<meta name="description" content="">
+	<meta name="description" content="{{ .Site.Params.description }}">
 	<meta name="author" content="Plankton Labs">
 	{{ if .Site.Params.favicon }}
 	{{ partial "favicon" }}
@@ -34,5 +34,8 @@
 	{{ range .Site.Params.asset.fontawesome_css -}}
 		<link rel="stylesheet" href="{{ . | absURL }}">
 	{{- end }}
+
+	<!-- Waitlist CSS -->
+	<link rel="stylesheet" href="{{ "css/waitlist.css" | relURL }}">
 
 </head>

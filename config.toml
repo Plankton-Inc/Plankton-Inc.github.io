@@ -2,35 +2,35 @@
 ## Basic Configuration
 ## -----------------------------------------------
 
+title = "Plankton"
 theme = "hugo-story"
+copyright = "2027"
 
 ## -----------------------------------------------
 ## Publish
 ## -----------------------------------------------
 
-relativeURLs = "true"
-#canonifyURLs = "true"
-
-# Local
+relativeURLs = true
 baseURL = "/"
 publishDir = "public"
-
-# Remote
-#baseURL = "https://caressofsteel.github.io/demos/hugo/hugo-story/"
-#publishDir = "//centos/sites/hugodev/hugostory/"
-
 
 ## -----------------------------------------------
 ## Hugo Built-in Features
 ## -----------------------------------------------
 
 disableKinds = ["taxonomy", "taxonomyTerm", "section"]
-# googleAnalytics = "your-google-analytics-id"
 
 ## -----------------------------------------------
 ## Site Parameters
 ## -----------------------------------------------
 
 [Params]
+  description = "Meet your people through what you love. Small-group film & weekend ritual tables and intentional slow dating in Ho Chi Minh City."
+  logo = "images/plankton-logo.png"
+  favicon = true
+
+[Params.waitlist]
+  activeCity = "hcmc"
+  formAction = "https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID"
 
 [Params.social]

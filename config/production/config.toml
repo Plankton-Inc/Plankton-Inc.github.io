@@ -2,21 +2,14 @@
 ## Basic Configuration
 ## -----------------------------------------------
 
-title = "Plankton Labs"
-copyright = "2022"
+title = "Plankton"
+copyright = "2027"
 
 ## -----------------------------------------------
 ## Publish
 ## -----------------------------------------------
 
-relativeURLs = "true"
-#canonifyURLs = "true"
-
-# Local
-#baseURL = "/"
-#publishDir = "public"
-
-# Remote
+relativeURLs = true
 baseURL = "https://plankton-inc.github.io/"
 publishDir = "public"
 
@@ -25,24 +18,22 @@ publishDir = "public"
 ## -----------------------------------------------
 
 disableKinds = ["taxonomy", "taxonomyTerm", "section"]
-# googleAnalytics = "G-XXXXXXXXXX"
 
 ## -----------------------------------------------
 ## Site Parameters
 ## -----------------------------------------------
 
 [Params]
-  description = "A (modular, highly tweakable) responsive one-page theme for Hugo"
+  description = "Meet your people through what you love. Small-group film & weekend ritual tables and intentional slow dating in Ho Chi Minh City."
   logo = "images/plankton-logo.png"
   favicon = true
 
+[Params.waitlist]
+  activeCity = "hcmc"
+  formAction = "https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID"
+
 [Params.social]
-  github = "https://github.com/caressofsteel/"
-  twitter = "https://twitter.com/caressofsteel_"
-  email = "caressofsteel@protonmail.com"
-  instagram = "https://instagram.com"
-  linkedin = "https://linkedin.com"
-  telegram = "https://telegram.org"
+  email = "feedback@plankton-labs.com"
 
 [Params.asset]
   fontawesome_css = ["css/fontawesome-all.min.css"]

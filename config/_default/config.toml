@@ -2,37 +2,41 @@
 ## Basic Configuration
 ## -----------------------------------------------
 
+title = "Plankton"
 theme = "hugo-story"
+copyright = "2027"
 
 ## -----------------------------------------------
 ## Publish
 ## -----------------------------------------------
 
-relativeURLs = "true"
-#canonifyURLs = "true"
-
-# Local
+relativeURLs = true
 baseURL = "/"
 publishDir = "public"
-
-# Remote
-#baseURL = "https://caressofsteel.github.io/demos/hugo/hugo-story/"
-#publishDir = "//centos/sites/hugodev/hugostory/"
-
 
 ## -----------------------------------------------
 ## Hugo Built-in Features
 ## -----------------------------------------------
 
 disableKinds = ["taxonomy", "taxonomyTerm", "section"]
-# googleAnalytics = "G-XXXXXXXXXX"
 
 ## -----------------------------------------------
 ## Site Parameters
 ## -----------------------------------------------
 
 [Params]
+  description = "Meet your people through what you love. Small-group film & weekend ritual tables and intentional slow dating in Ho Chi Minh City."
+  logo = "images/plankton-logo.png"
+  favicon = true
+
+[Params.waitlist]
+  # Switch activeCity to any key defined in data/waitlist.yml (e.g. "hcmc")
+  activeCity = "hcmc"
+  # Replace with your live Formspree (or Tally/Basin) form endpoint URL
+  formAction = "https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID"
 
 [Params.social]
 
 [Params.asset]
+  fontawesome_css = ["css/fontawesome-all.min.css"]
+  fontawesome_js = ["js/fontawesome-all.min.js"]
