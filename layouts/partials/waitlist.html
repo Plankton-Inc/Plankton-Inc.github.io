@@ -1,6 +1,6 @@
-{{- $activeCity := .Site.Params.waitlist.activeCity | default site.Data.waitlist.active_city_default | default "hcmc" -}}
-{{- $city := index site.Data.waitlist.cities $activeCity -}}
-{{- $formAction := .Site.Params.waitlist.formAction | default site.Data.waitlist.form_action_placeholder -}}
+{{- $activeCity := .Site.Params.waitlist.activeCity | default hugo.Data.waitlist.active_city_default | default "hcmc" -}}
+{{- $city := index hugo.Data.waitlist.cities $activeCity -}}
+{{- $formAction := .Site.Params.waitlist.formAction | default hugo.Data.waitlist.form_action_placeholder -}}
 {{- $en := $city.en -}}
 {{- $vi := $city.vi -}}
 
