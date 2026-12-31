@@ -1,0 +1,281 @@
+/* Plankton City Waitlist — Mobile-first styles layered cleanly on hugo-story */
+
+.waitlist-section {
+  padding: 3.5rem 1.5rem 4rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.waitlist-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.waitlist-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  color: #222;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.lang-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  height: auto;
+  line-height: 1.4;
+  box-shadow: none;
+  border-radius: 0;
+  color: #555;
+}
+
+.lang-toggle button.is-active {
+  background: #111;
+  color: #fff;
+}
+
+.waitlist-tagline {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.waitlist-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #444;
+  margin: 0 0 2rem;
+}
+
+.waitlist-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .waitlist-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.waitlist-pillar {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+  background: #fafafa;
+  text-align: left;
+}
+
+.waitlist-pillar h3 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.waitlist-pillar p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  color: #555;
+}
+
+.waitlist-card {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.75rem;
+  padding: 1.75rem 1.25rem;
+  background: #fff;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .waitlist-card {
+    padding: 2.25rem 2.25rem;
+  }
+}
+
+.waitlist-card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.waitlist-card .waitlist-sub {
+  margin: 0 0 1.75rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.waitlist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .waitlist-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.wl-field {
+  margin-bottom: 1.25rem;
+}
+
+.wl-field label.wl-label,
+.wl-field legend.wl-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: #222;
+}
+
+.wl-field fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.wl-field input[type="text"],
+.wl-field input[type="email"],
+.wl-field select,
+.wl-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #111;
+}
+
+.wl-field textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.wl-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: #fff;
+  user-select: none;
+}
+
+.wl-chip input[type="checkbox"],
+.wl-chip input[type="radio"] {
+  appearance: auto !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 0 !important;
+  float: none !important;
+  display: inline-block !important;
+}
+
+.wl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wl-consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 0.45rem;
+  background: #fafafa;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.wl-consent-box input[type="checkbox"] {
+  appearance: auto !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: 1.1rem !important;
+  height: 1.1rem !important;
+  margin: 0.2rem 0 0 !important;
+  float: none !important;
+  flex-shrink: 0;
+  display: inline-block !important;
+}
+
+.wl-submit-row {
+  margin-top: 1.5rem;
+}
+
+.wl-submit-btn {
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .wl-submit-btn {
+    width: auto;
+    min-width: 14rem;
+  }
+}
+
+.wl-lang-vi {
+  display: none;
+}
+
+[data-lang="vi"] .wl-lang-en {
+  display: none;
+}
+
+[data-lang="vi"] .wl-lang-vi {
+  display: block;
+}
+
+[data-lang="vi"] span.wl-lang-vi {
+  display: inline;
+}
+
+span.wl-lang-en {
+  display: inline;
+}
+
+[data-lang="vi"] span.wl-lang-en {
+  display: none;
+}

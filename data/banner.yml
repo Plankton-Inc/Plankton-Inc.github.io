@@ -1,9 +1,10 @@
 ####################### Banner #########################
 style: "style3 orient-left content-align-left image-position-center onload-image-fade-in onload-content-fade-right"
-title : "Plankton Labs"
-#subtitle: |
-#  Download Plankton at https://apple.co/3I8NTgr
-#content : |
-#  This is a <strong>Banner</strong> element, and it's generally used as an introduction or opening statement. You can customize its <span class="demo-controls">appearance with a number of modifiers</span>, as well as assign it an optional <code>onload</code> or <code>onscroll</code> transition modifier (<a href="#reference-banner">details</a>).
-image : "images/plankton-logo.png"
-
+title: "Plankton"
+subtitle: "Meet your people through what you love."
+content: |
+  An iOS-first Cultural Passport for <strong>Ho Chi Minh City</strong> — small 4–6 person film &amp; weekend ritual tables and intentional 1-on-1 slow dating (5-slot cap). No swiping. No Plankton-hosted venues.
+button:
+  label: "Join the HCMC Waitlist"
+  link: "#waitlist"
+image: "images/plankton-logo.png"
