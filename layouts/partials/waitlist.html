@@ -101,9 +101,10 @@
               <span class="wl-lang-vi">{{ $vi.fields.area }} *</span>
             </label>
             <select id="wl-area" name="area" required>
-              <option value="" disabled selected>{{ $en.fields.area_placeholder }}</option>
-              {{- range $en.zones }}
-              <option value="{{ .value }}">{{ .label }}</option>
+              <option value="" disabled selected data-label-en="{{ $en.fields.area_placeholder }}" data-label-vi="{{ $vi.fields.area_placeholder }}">{{ $en.fields.area_placeholder }}</option>
+              {{- range $idx, $zone := $en.zones }}
+              {{- $viZone := index $vi.zones $idx }}
+              <option value="{{ $zone.value }}" data-label-en="{{ $zone.label }}" data-label-vi="{{ $viZone.label }}">{{ $zone.label }}</option>
               {{- end }}
             </select>
           </div>
@@ -114,7 +115,7 @@
               <span class="wl-lang-vi">{{ $vi.fields.age_range }} *</span>
             </label>
             <select id="wl-age-range" name="age_range" required>
-              <option value="" disabled selected>{{ $en.fields.age_range_placeholder }}</option>
+              <option value="" disabled selected data-label-en="{{ $en.fields.age_range_placeholder }}" data-label-vi="{{ $vi.fields.age_range_placeholder }}">{{ $en.fields.age_range_placeholder }}</option>
               {{- range $en.age_ranges }}
               <option value="{{ . }}">{{ . }}</option>
               {{- end }}
@@ -256,6 +257,9 @@
       });
       section.querySelectorAll('[data-placeholder-' + lang + ']').forEach(function (el) {
         el.setAttribute('placeholder', el.getAttribute('data-placeholder-' + lang));
+      });
+      section.querySelectorAll('[data-label-' + lang + ']').forEach(function (el) {
+        el.textContent = el.getAttribute('data-label-' + lang);
       });
     });
   });
