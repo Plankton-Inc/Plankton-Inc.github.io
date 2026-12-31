@@ -22,7 +22,9 @@ jobs:
           extended: true
 
       - name: Install Dart Sass
-        run: npm install -g sass
+        run: |
+          curl -sSL https://github.com/sass/dart-sass/releases/download/1.83.4/dart-sass-1.83.4-linux-x64.tar.gz | sudo tar -xz -C /usr/local
+          echo "/usr/local/dart-sass" >> $GITHUB_PATH
 
       - name: Build
         run: hugo --minify
